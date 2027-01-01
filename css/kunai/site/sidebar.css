@@ -468,7 +468,8 @@ main[role="main"] .kunai-sidebar.force-legacy {
     max-width: 100%;
   }
 
-  ul > li.current-page {
+  ul > li.current-page,
+  ul.langs > li.lang > a.title.current-page {
     font-weight: bold;
     border: 1px dashed #DDD;
     background-color: #FEFEFE;

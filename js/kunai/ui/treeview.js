@@ -145,12 +145,7 @@ class DOM {
     this.log.info(`scrollAt '${idx.id.join()}'`, idx.id)
 
     const e = this.indexElems.get(idx)
-    const broot = e.closest('.kunai-branch')
-    const croot = broot.closest('.content')
-    let wrapper = croot.closest('.content-wrapper')
-    // this.log.debug(`wrapper`, wrapper)
-
-    // this.log.debug(`pos`, broot.position().top, croot.position().top, e.position().top, e.children('.expandbar').position().top)
+    const wrapper = e.closest('.content-wrapper')
 
     wrapper.animate({
       scrollTop: Math.max(e.position().top - 24, 0),
@@ -247,6 +242,7 @@ class DOM {
   async makeLang(l) {
     let ret = $('<li>', {class: 'lang', 'data-lang-id': l.self.id.join()})
     let a = $('<a>', {class: 'title', 'href': l.self.url()}).text(l.self.id.join()).appendTo(ret)
+    this.indexElems.set(l.self, a)
 
     {
       let self = $('<ul>', {class: 'articles'})
